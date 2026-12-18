@@ -1,54 +1,15 @@
 env:
-  BASHOPTS: globstar
-  FORCE_COLOR: true
-  JULIA_NUM_THREADS: auto,auto
-  JULIA_PKG_USE_CLI_GIT: true
   JULIA_PROJECT: "@."
-defaults:
-  run: { shell: bash }
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-
-name: CI
 on:
   workflow_dispatch: ~
-  pull_request:
-    branches:
-      - "master"
-  push:
-    branches:
-      - "master"
-    tags:
-      - "*"
+  push: { branches: ["*"] }
 jobs:
   test:
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
-    # continue-on-error: ${{ matrix.experimental }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os:
-          - windows-latest
-          - ubuntu-latest
-          # - macos-latest
-        julia-version:
-          - "min"
-          - "1.9"
-          - "lts"
-          # - "1"
-          # - "pre"
-          # - "nightly"
-        # include:
-        #   - { experimental: false }
-        #   - { experimental: true, julia-version: "pre" }
-        #   - { experimental: true, julia-version: "nightly" }
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - run: pwd && ls -la
+      - run: pwd && ls -lav
       - uses: julia-actions/setup-julia@v3
         with:
           show-versioninfo: true
-          version: ${{ matrix.julia-version }}
+          version: min

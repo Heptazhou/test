@@ -4,4 +4,4 @@ authors = ["Heptazhou <zhou@0h7z.com>"]
 version = "0.1.0"
 
 [compat]
-julia = "≥ 1.9"
+julia = "≥ 1.13"
